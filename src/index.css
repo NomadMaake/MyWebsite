@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 270 12% 10%;
+    --foreground: 0 0% 98%;
+
+    --card: 270 12% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 270 12% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 355 97% 23%;
+    --primary-foreground: 0 0% 98%;
+    
+    --primary-glow: 355 97% 35%;
+
+    --secondary: 270 12% 15%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 270 8% 20%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 355 97% 23%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 270 8% 18%;
+    --input: 270 8% 18%;
+    --ring: 355 97% 23%;
+
+    --radius: 0.5rem;
+    
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(355 97% 23%), hsl(355 97% 35%));
+    --gradient-hero: linear-gradient(180deg, hsl(270 12% 10%), hsl(351 86% 9%));
+    --gradient-card: linear-gradient(135deg, hsl(270 12% 12%), hsl(270 12% 14%));
+    
+    /* Shadows */
+    --shadow-glow: 0 0 60px hsla(355, 97%, 23%, 0.4);
+    --shadow-card: 0 8px 32px hsla(0, 0%, 0%, 0.5);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-primary-glow bg-clip-text text-transparent;
+  }
+  
+  .hover-glow {
+    @apply transition-all duration-500 hover:shadow-[0_0_30px_rgba(232,89,75,0.5)];
+  }
+  
+  .card-gradient {
+    background: var(--gradient-card);
+  }
+  
+  .circle-accent {
+    position: absolute;
+    border-radius: 50%;
+    background: hsl(var(--primary));
+    opacity: 0.8;
+  }
+}
